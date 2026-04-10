@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>USDNext - Digital Dollar Bank</title>
+
+<!-- PWA Meta Tags -->
+<meta name="theme-color" content="#0a0e1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="USDNext">
+<meta name="description" content="Your Digital Dollar Bank">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Apple Touch Icons -->
+<link rel="apple-touch-icon" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="72x72" href="icons/icon-72.png">
+<link rel="apple-touch-icon" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128.png">
+<link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0e1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  font-family: -apple-system, 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+.splash {
+  text-align: center;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.logo-text {
+  font-size: 40px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b82f6, #10d98e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.logo-sub {
+  font-size: 14px;
+  color: #4a5a70;
+  letter-spacing: 0.5px;
+  margin-bottom: 48px;
+}
+
+.loader {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #3b82f6;
+  border-radius: 50%;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; background: #6366f1; }
+.dot:nth-child(3) { animation-delay: 0.4s; background: #10d98e; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-8px); opacity: 1; }
+}
+
+.install-hint {
+  font-size: 12px;
+  color: #4a5a70;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  max-width: 260px;
+  margin: 24px auto 0;
+}
+
+.install-hint.show { display: flex; }
+.install-hint .icon { font-size: 20px; }
+.install-hint p { color: #8b9bb4; text-align: center; line-height: 1.5; }
+.install-hint strong { color: #60a5fa; }
+</style>
+</head>
+<body>
+
+<div class="splash">
+  <div class="logo-text">USDNext</div>
+  <div class="logo-sub">Digital Dollar Bank</div>
+  <div class="loader">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+  <!-- iOS install hint -->
+  <div class="install-hint" id="install-hint">
+    <div class="icon">📲</div>
+    <p>点击底部 <strong>分享</strong> 按钮<br>选择 <strong>"添加到主屏幕"</strong><br>像 APP 一样使用</p>
+  </div>
+</div>
+
+<script>
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW error:', err));
+  });
+}
+
+// Detect iOS Safari - show install hint if not in standalone mode
+function isIos() {
+  return /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+}
+function isInStandaloneMode() {
+  return ('standalone' in window.navigator) && window.navigator.standalone;
+}
+
+if (isIos() && !isInStandaloneMode()) {
+  document.getElementById('install-hint').classList.add('show');
+}
+
+// Redirect to dashboard after splash
+setTimeout(() => {
+  window.location.replace('m01-dashboard.html');
+}, 1800);
+</script>
+</body>
+</html>

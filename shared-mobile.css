@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+:root{--bg:#0a0e1a;--sf:#111827;--sf2:#1a2235;--sf3:#1f2d45;--bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);--tx:#f0f4ff;--tx2:#8b9bb4;--tx3:#4a5a70;--ac:#3b82f6;--ac2:#60a5fa;--gr:#10d98e;--or:#f59e0b;--rd:#ef4444;--pu:#8b5cf6;--tl:#14b8a6}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:#1a1a2e;display:flex;align-items:center;justify-content:center;min-height:100vh}
+/* Phone frame */
+.phone-frame{width:390px;height:844px;background:var(--bg);border-radius:50px;position:relative;overflow:hidden;box-shadow:0 0 0 2px #2a2a4a,0 0 0 6px #1a1a2e,0 30px 80px rgba(0,0,0,.8);flex-shrink:0}
+.phone-screen{width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+/* Status bar */
+.status-bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex-shrink:0;background:var(--bg)}
+.status-time{font-size:15px;font-weight:600;color:var(--tx)}
+.status-icons{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx)}
+/* Content scroll area */
+.screen-content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.screen-content::-webkit-scrollbar{display:none}
+/* Bottom nav */
+.bottom-nav{height:83px;background:var(--sf);border-top:1px solid var(--bd);display:flex;align-items:flex-start;padding-top:10px;flex-shrink:0;padding-bottom:20px}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.bnav-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.bnav-icon svg{width:22px;height:22px;stroke:var(--tx3);fill:none;stroke-width:1.8;transition:stroke .15s}
+.bnav-label{font-size:10px;color:var(--tx3);font-weight:500;transition:color .15s}
+.bnav-item.active .bnav-icon svg{stroke:var(--ac2)}
+.bnav-item.active .bnav-label{color:var(--ac2)}
+/* Common components */
+.page-header{padding:16px 20px 12px;display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
+.page-title{font-size:18px;font-weight:600}
+.page-sub{font-size:12px;color:var(--tx2);margin-top:2px}
+.section{padding:0 16px;margin-bottom:16px}
+.section-title{font-size:12px;font-weight:600;color:var(--tx3);letter-spacing:.6px;text-transform:uppercase;margin-bottom:10px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.card-title{font-size:13px;font-weight:600;color:var(--tx2);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.card-action{font-size:12px;color:var(--ac2);font-weight:400}
+/* Rows */
+.row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:var(--sf2);margin-bottom:8px;cursor:pointer;transition:background .12s;-webkit-tap-highlight-color:transparent}
+.row:active{background:var(--sf3)}
+.row-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.row-info{flex:1;min-width:0}
+.row-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-sub{font-size:11px;color:var(--tx3);margin-top:2px}
+.row-right{text-align:right;flex-shrink:0}
+.row-val{font-size:13px;font-weight:600;font-family:'Space Mono',monospace}
+.row-val.pos{color:var(--gr)}
+/* Badges */
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.bg{background:rgba(16,217,142,.12);color:var(--gr)}
+.bb{background:rgba(59,130,246,.12);color:var(--ac2)}
+.bo{background:rgba(245,158,11,.12);color:var(--or)}
+.br{background:rgba(239,68,68,.12);color:var(--rd)}
+.bpu{background:rgba(139,92,246,.12);color:var(--pu)}
+/* Progress */
+.pbar{height:4px;background:var(--sf2);border-radius:2px;overflow:hidden;margin:8px 0}
+.pfill{height:100%;background:linear-gradient(90deg,var(--ac),var(--tl));border-radius:2px}
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;border:none;text-decoration:none;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:var(--ac);color:#fff}
+.btn-ghost{background:var(--sf2);color:var(--tx2);border:1px solid var(--bd)}
+.btn-green{background:rgba(16,217,142,.15);color:var(--gr);border:1px solid rgba(16,217,142,.2)}
+/* Form */
+.form-field{margin-bottom:14px}
+.form-label{font-size:12px;color:var(--tx3);font-weight:500;margin-bottom:6px;display:block}
+.form-input{width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--tx);font-family:'DM Sans',sans-serif;outline:none;-webkit-appearance:none}
+.form-input:focus{border-color:var(--ac)}
+select.form-input{appearance:none;-webkit-appearance:none}
+/* Toast */
+.toast{position:absolute;bottom:100px;left:16px;right:16px;background:var(--sf2);border:1px solid var(--bd2);border-radius:12px;padding:12px 16px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:all .3s;z-index:9999;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+/* Dot indicator */
+.dot{width:5px;height:5px;background:var(--gr);border-radius:50%;display:inline-block;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+/* Quick action grid */
+.qa-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
+.qa{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qa:active{background:var(--sf3)}
+.qa-icon{width:32px;height:32px;border-radius:8px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qa-lbl{font-size:10px;color:var(--tx2);font-weight:500}
+/* Nav dot indicator */
+.bnav-dot{width:4px;height:4px;background:var(--ac2);border-radius:2px;margin:0 auto}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>USDNext — Transfer</title>
+<link rel="stylesheet" href="shared-mobile.css">
+<style>.chip{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--bd);background:var(--sf2);color:var(--tx2);font-family:'Space Mono',monospace;-webkit-tap-highlight-color:transparent}.chip.sel{background:rgba(59,130,246,.15);border-color:var(--ac);color:var(--ac2)}</style>
+<meta name="theme-color" content="#0a0e1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-152.png">
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))}</script>
+</head>
+<body>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar">
+  <div class="status-time">9:41</div>
+  <div class="status-icons">
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity=".3"/></svg>
+    <svg width="16" height="12" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 7.5C5 3.5 19 3.5 22.5 7.5"/><path d="M5 11C7.5 8.5 16.5 8.5 19 11"/><path d="M8.5 14.5C10 13 14 13 15.5 14.5"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor"><rect x="0" y="1" width="22" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.5" y="2.5" width="17" height="7" rx="2"/><path d="M23 4v4a2 2 0 0 0 0-4z"/></svg>
+  </div>
+</div>
+<div class="page-header">
+  <div><div class="page-title">Send Money</div><div class="page-sub">Instant · Fee from $1</div></div>
+</div>
+<div class="screen-content" id="sc">
+
+<div class="section">
+  <div class="form-field">
+    <label class="form-label">Recipient (Phone / Email / Address)</label>
+    <input class="form-input" id="recv" type="text" placeholder="Phone, email or wallet address" oninput="calcFee()">
+  </div>
+  <div class="form-field">
+    <label class="form-label">Currency</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="chip sel" onclick="setCoin(this,'$')">USDT</div>
+      <div class="chip" onclick="setCoin(this,'$')">USDC</div>
+      <div class="chip" onclick="setCoin(this,'MX$')">MXN</div>
+      <div class="chip" onclick="setCoin(this,'Rp')">IDR</div>
+    </div>
+  </div>
+  <div class="form-field">
+    <label class="form-label">Amount</label>
+    <div style="position:relative;display:flex;align-items:center">
+      <span id="pfx" style="position:absolute;left:14px;font-size:18px;color:var(--tx2);font-weight:500;pointer-events:none">$</span>
+      <input class="form-input" id="amt" type="number" placeholder="0.00" style="padding-left:34px;font-size:24px;font-family:'Space Mono',monospace;font-weight:700" oninput="calcFee()">
+    </div>
+    <div style="font-size:11px;color:var(--tx3);margin-top:5px">Available: 18,420 USDT · <span style="color:var(--ac2)" onclick="document.getElementById('amt').value=18420;calcFee()">Max</span></div>
+  </div>
+  <div class="form-field">
+    <label class="form-label">Network</label>
+    <select class="form-input" style="color:var(--tx)"><option>Tron (TRC-20) — $0.50 fee</option><option>Solana — $0.01 fee</option><option>Ethereum — $2-8 fee</option></select>
+  </div>
+  <div class="form-field">
+    <label class="form-label">Memo (optional)</label>
+    <input class="form-input" type="text" placeholder="Project payment / Salary">
+  </div>
+  <!-- Fee preview -->
+  <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--tx2);padding:3px 0"><span>Amount</span><span id="fa" style="font-family:'Space Mono',monospace">$0.00</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--tx2);padding:3px 0"><span>Network Fee</span><span id="fn" style="font-family:'Space Mono',monospace">$1.00</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding-top:8px;margin-top:8px;border-top:1px solid var(--bd)"><span>Recipient Gets</span><span id="ft" style="font-family:'Space Mono',monospace">$0.00</span></div>
+  </div>
+  <div style="background:rgba(16,217,142,.06);border:1px solid rgba(16,217,142,.15);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--gr);margin-bottom:14px">⚡ Arrives in <strong>5–30 seconds</strong></div>
+  <button class="btn btn-primary" style="width:100%;padding:14px;font-size:16px" onclick="doTransfer()">Send Money →</button>
+  <!-- Contacts -->
+  <div style="margin-top:20px">
+    <div class="section-title">Quick Contacts</div>
+    <div class="row" onclick="document.getElementById('recv').value='carlos@email.com';calcFee()"><div class="row-icon" style="background:rgba(59,130,246,.15);color:var(--ac2);font-size:12px;font-weight:700">CM</div><div class="row-info"><div class="row-name">Carlos M.</div><div class="row-sub">carlos@email.com</div></div><div class="row-right" style="font-size:12px;color:var(--tx3)">Frequent</div></div>
+    <div class="row" onclick="document.getElementById('recv').value='+52 55 1234 5678';calcFee()"><div class="row-icon" style="background:rgba(16,217,142,.12);color:var(--gr);font-size:12px;font-weight:700">AR</div><div class="row-info"><div class="row-name">Ana R.</div><div class="row-sub">+52 55 1234 5678</div></div><div class="row-right" style="font-size:12px;color:var(--tx3)">3x</div></div>
+  </div>
+</div>
+
+<div style="height:20px"></div>
+</div>
+<nav class="bottom-nav">
+<a class="bnav-item" href="m01-dashboard.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="bnav-label">Home</div></a>
+<a class="bnav-item" href="m02-wallet.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0-2-2z"/></svg></div><div class="bnav-label">Wallet</div></a>
+<a class="bnav-item active" href="m04-transfer.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="bnav-label">Send</div><div class="bnav-dot"></div></a>
+<a class="bnav-item" href="m06-earn.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div><div class="bnav-label">Earn</div></a>
+<a class="bnav-item" href="m10-settings.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></div><div class="bnav-label">Profile</div></a>
+</nav>
+</div>
+</div>
+<div class="toast" id="t"><span style="color:var(--gr)">✓</span><span id="tm"></span></div>
+<script>
+function toast(m){var t=document.getElementById('t');document.getElementById('tm').textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+var coin='USDT';
+function setCoin(el,pfx){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('pfx').textContent=pfx;calcFee()}
+function calcFee(){var a=parseFloat(document.getElementById('amt').value)||0;var net=a>0?1:0;var tot=Math.max(0,a-net);document.getElementById('fa').textContent='$'+a.toFixed(2);document.getElementById('fn').textContent='$'+net.toFixed(2);document.getElementById('ft').textContent='$'+tot.toFixed(2)}
+function doTransfer(){var a=parseFloat(document.getElementById('amt').value)||0;var r=document.getElementById('recv').value.trim();if(!r){toast('Enter recipient');return}if(!a){toast('Enter amount');return}toast('Sent! Arriving in ~10s ✓')}
+</script>
+</body></html>

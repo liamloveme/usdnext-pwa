@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>USDNext — Transactions</title>
+<link rel="stylesheet" href="shared-mobile.css">
+<style></style>
+<meta name="theme-color" content="#0a0e1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-152.png">
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))}</script>
+</head>
+<body>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar">
+  <div class="status-time">9:41</div>
+  <div class="status-icons">
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity=".3"/></svg>
+    <svg width="16" height="12" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 7.5C5 3.5 19 3.5 22.5 7.5"/><path d="M5 11C7.5 8.5 16.5 8.5 19 11"/><path d="M8.5 14.5C10 13 14 13 15.5 14.5"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor"><rect x="0" y="1" width="22" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.5" y="2.5" width="17" height="7" rx="2"/><path d="M23 4v4a2 2 0 0 0 0-4z"/></svg>
+  </div>
+</div>
+<div class="page-header">
+  <div><div class="page-title">Transactions</div><div class="page-sub">Full history</div></div>
+  <button style="background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--tx2);cursor:pointer" onclick="toast('CSV exported')">Export</button>
+</div>
+<div class="screen-content" id="sc">
+
+<div class="section">
+  <div style="display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch">
+    <div style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--ac2);white-space:nowrap;cursor:pointer;flex-shrink:0">All</div>
+    <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--tx2);white-space:nowrap;cursor:pointer;flex-shrink:0" onclick="toast('Received filter')">Received</div>
+    <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--tx2);white-space:nowrap;cursor:pointer;flex-shrink:0" onclick="toast('Sent filter')">Sent</div>
+    <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--tx2);white-space:nowrap;cursor:pointer;flex-shrink:0" onclick="toast('Exchange filter')">Exchange</div>
+    <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--tx2);white-space:nowrap;cursor:pointer;flex-shrink:0" onclick="toast('Earn filter')">Earn</div>
+  </div>
+  <div class="section-title">Apr 10, 2026</div>
+  <div class="row" onclick="toast('Tx: TxHa...3f9b')"><div class="row-icon" style="background:rgba(16,217,142,.1);color:var(--gr)">↙</div><div class="row-info"><div class="row-name">From Carlos M.</div><div class="row-sub">USDT · Tron · 14:30</div></div><div class="row-right"><div class="row-val pos">+$500.00</div><span class="badge bg">Done</span></div></div>
+  <div class="row" onclick="toast('Tx: INT-4821')"><div class="row-icon" style="background:rgba(59,130,246,.1);color:var(--ac2)">⇆</div><div class="row-info"><div class="row-name">USDT → MXN</div><div class="row-sub">Rate 17.21 · 13:12</div></div><div class="row-right"><div class="row-val">-$200.00</div><span class="badge bb">Done</span></div></div>
+  <div class="row" onclick="toast('Tx: SoLa...8c2d')"><div class="row-icon" style="background:rgba(245,158,11,.1);color:var(--or)">↗</div><div class="row-info"><div class="row-name">To Ana R.</div><div class="row-sub">USDC · Solana · 11:08</div></div><div class="row-right"><div class="row-val">-$150.00</div><span class="badge bg">Done</span></div></div>
+  <div class="row" onclick="toast('Tx: INT-earn')"><div class="row-icon" style="background:rgba(139,92,246,.1);color:var(--pu)">✦</div><div class="row-info"><div class="row-name">Earn Interest</div><div class="row-sub">USDT Flex · 00:00</div></div><div class="row-right"><div class="row-val pos">+$7.82</div><span class="badge bb">Auto</span></div></div>
+  <div class="section-title" style="margin-top:6px">Apr 9, 2026</div>
+  <div class="row" onclick="toast('Tx: TxUp...7a1c')"><div class="row-icon" style="background:rgba(16,217,142,.1);color:var(--gr)">↙</div><div class="row-info"><div class="row-name">Upwork Payment</div><div class="row-sub">USDT · Tron · 18:23</div></div><div class="row-right"><div class="row-val pos">+$1,200.00</div><span class="badge bg">Done</span></div></div>
+  <div class="row" onclick="toast('Tx: MC-2847')"><div class="row-icon" style="background:rgba(59,130,246,.1)">🛍</div><div class="row-info"><div class="row-name">Amazon.com</div><div class="row-sub">Mastercard · 14:55</div></div><div class="row-right"><div class="row-val">-$89.99</div><span class="badge bg">Done</span></div></div>
+  <div class="row" onclick="toast('Tx: MC-2846')"><div class="row-icon" style="background:rgba(239,68,68,.1)">🍔</div><div class="row-info"><div class="row-name">McDonald's MX</div><div class="row-sub">Mastercard · 20:31</div></div><div class="row-right"><div class="row-val">-$12.40</div><span class="badge bg">Done</span></div></div>
+  <div class="section-title" style="margin-top:6px">Apr 8, 2026</div>
+  <div class="row" onclick="toast('Tx: TxDs...1f4a')"><div class="row-icon" style="background:rgba(245,158,11,.1);color:var(--or)">↗</div><div class="row-info"><div class="row-name">To David S.</div><div class="row-sub">USDT · Tron · 10:14</div></div><div class="row-right"><div class="row-val">-$300.00</div><span class="badge bg">Done</span></div></div>
+  <div class="row" onclick="toast('Tx: MC-2845')"><div class="row-icon" style="background:rgba(245,158,11,.1)">✈</div><div class="row-info"><div class="row-name">Booking.com</div><div class="row-sub">Mastercard · 16:22</div></div><div class="row-right"><div class="row-val">-$240.00</div><span class="badge bg">Done</span></div></div>
+</div>
+
+<div style="height:20px"></div>
+</div>
+<nav class="bottom-nav">
+<a class="bnav-item" href="m01-dashboard.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="bnav-label">Home</div></a>
+<a class="bnav-item" href="m02-wallet.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0-2-2z"/></svg></div><div class="bnav-label">Wallet</div></a>
+<a class="bnav-item" href="m04-transfer.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="bnav-label">Send</div></a>
+<a class="bnav-item" href="m06-earn.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div><div class="bnav-label">Earn</div></a>
+<a class="bnav-item" href="m10-settings.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></div><div class="bnav-label">Profile</div></a>
+</nav>
+</div>
+</div>
+<div class="toast" id="t"><span style="color:var(--gr)">✓</span><span id="tm"></span></div>
+<script>
+function toast(m){var t=document.getElementById('t');document.getElementById('tm').textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+
+</script>
+</body></html>

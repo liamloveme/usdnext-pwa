@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>USDNext — Wallet</title>
+<link rel="stylesheet" href="shared-mobile.css">
+<style></style>
+<meta name="theme-color" content="#0a0e1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-152.png">
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))}</script>
+</head>
+<body>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="status-bar">
+  <div class="status-time">9:41</div>
+  <div class="status-icons">
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity=".3"/></svg>
+    <svg width="16" height="12" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 7.5C5 3.5 19 3.5 22.5 7.5"/><path d="M5 11C7.5 8.5 16.5 8.5 19 11"/><path d="M8.5 14.5C10 13 14 13 15.5 14.5"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor"><rect x="0" y="1" width="22" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.5" y="2.5" width="17" height="7" rx="2"/><path d="M23 4v4a2 2 0 0 0 0-4z"/></svg>
+  </div>
+</div>
+<div class="page-header">
+  <div><div class="page-title">Wallet</div><div class="page-sub">Multi-currency accounts</div></div>
+  <button style="background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;font-size:13px;color:var(--tx2);cursor:pointer" onclick="toast('Deposit QR generated')">+ Deposit</button>
+</div>
+<div class="screen-content" id="sc">
+
+<div class="section">
+  <!-- Total balance -->
+  <div style="background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;text-align:center">
+    <div style="font-size:11px;color:var(--tx3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">Total Balance</div>
+    <div style="font-family:'Space Mono',monospace;font-size:32px;font-weight:700">$24,831.56</div>
+    <div style="font-size:13px;color:var(--gr);margin-top:4px">▲ +1.34% today</div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-ghost" style="flex:1;font-size:13px;padding:10px" onclick="toast('Deposit channel ready')">Receive</button>
+      <button class="btn btn-primary" style="flex:1;font-size:13px;padding:10px" onclick="toast('Withdraw submitted')">Withdraw</button>
+    </div>
+  </div>
+  <!-- Stablecoins -->
+  <div class="section-title">Stablecoins</div>
+  <div class="row"><div class="row-icon" style="background:rgba(38,161,123,.15);color:#26a17b">₮</div><div class="row-info"><div class="row-name">USDT</div><div class="row-sub">TRC-20 / ERC-20 / SOL</div></div><div class="row-right"><div class="row-val">18,420.00</div><span class="badge bg">Primary</span></div></div>
+  <div class="row"><div class="row-icon" style="background:rgba(39,117,202,.15);color:#2775ca">◈</div><div class="row-info"><div class="row-name">USDC</div><div class="row-sub">ERC-20 / Polygon</div></div><div class="row-right"><div class="row-val">5,200.00</div><div style="font-size:11px;color:var(--tx3)">≈ $5,200</div></div></div>
+  <!-- Deposit address -->
+  <div style="background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px">
+    <div style="font-size:11px;color:var(--tx3);margin-bottom:8px">USDT Deposit Address (TRC-20)</div>
+    <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--tx2);word-break:break-all;cursor:pointer;line-height:1.6" onclick="toast('Address copied!')">TGkZvHu3J8y2xmFp1qDAr6Q4HsWN9BcXe7</div>
+    <div style="font-size:11px;color:var(--or);margin-top:6px">⚠ TRC-20 network only</div>
+  </div>
+  <div class="section-title">Fiat Currencies</div>
+  <div class="row"><div class="row-icon" style="background:rgba(0,130,39,.15);color:#008227">M$</div><div class="row-info"><div class="row-name">Mexican Peso (MXN)</div><div class="row-sub">OXXO / SPEI · Rate 17.21</div></div><div class="row-right"><div class="row-val">MX$4,210</div><div style="font-size:11px;color:var(--tx3)">≈ $244</div></div></div>
+  <div class="row"><div class="row-icon" style="background:rgba(220,53,69,.15);color:#dc3545">Rp</div><div class="row-info"><div class="row-name">Indonesian Rupiah (IDR)</div><div class="row-sub">Virtual Account · Rate 16,320</div></div><div class="row-right"><div class="row-val">Rp156K</div><div style="font-size:11px;color:var(--tx3)">≈ $9.56</div></div></div>
+  <div class="row"><div class="row-icon" style="background:rgba(255,190,0,.15);color:#c8960c">R$</div><div class="row-info"><div class="row-name">Brazilian Real (BRL)</div><div class="row-sub">PIX · Rate 5.08</div></div><div class="row-right"><div class="row-val">R$0.00</div><span class="badge bo">Add</span></div></div>
+  <!-- Balance breakdown -->
+  <div class="card" style="margin-top:4px">
+    <div class="card-title">Balance Breakdown</div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--tx2)">USDT</span><span>74.2%</span></div><div class="pbar"><div class="pfill" style="width:74%"></div></div></div>
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--tx2)">USDC</span><span>20.9%</span></div><div class="pbar"><div class="pfill" style="width:21%;background:linear-gradient(90deg,#2775ca,#60a5fa)"></div></div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--tx2)">Fiat</span><span>4.9%</span></div><div class="pbar"><div class="pfill" style="width:5%;background:linear-gradient(90deg,#f59e0b,#fcd34d)"></div></div></div>
+  </div>
+</div>
+
+<div style="height:20px"></div>
+</div>
+<nav class="bottom-nav">
+<a class="bnav-item" href="m01-dashboard.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="bnav-label">Home</div></a>
+<a class="bnav-item active" href="m02-wallet.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0-2-2z"/></svg></div><div class="bnav-label">Wallet</div><div class="bnav-dot"></div></a>
+<a class="bnav-item" href="m04-transfer.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="bnav-label">Send</div></a>
+<a class="bnav-item" href="m06-earn.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div><div class="bnav-label">Earn</div></a>
+<a class="bnav-item" href="m10-settings.html"><div class="bnav-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></div><div class="bnav-label">Profile</div></a>
+</nav>
+</div>
+</div>
+<div class="toast" id="t"><span style="color:var(--gr)">✓</span><span id="tm"></span></div>
+<script>
+function toast(m){var t=document.getElementById('t');document.getElementById('tm').textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+
+</script>
+</body></html>
